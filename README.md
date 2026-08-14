@@ -1,59 +1,146 @@
-# Welcome to Your New Wails3 Project!
+# Ramesh — Universal Desktop Music Player
 
-Congratulations on generating your Wails3 application! This README will guide you through the next steps to get your project up and running.
+<div align="center">
 
-## Getting Started
+**A modern, high-fidelity cross-platform desktop music player designed for audiophiles and power users.**
 
-1. Navigate to your project directory in the terminal.
+[![Built with Wails](https://img.shields.io/badge/Built%20with-Wails%20v3-00ADD8?style=flat-square&logo=go)](https://v3.wails.io/)
+[![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20TypeScript-61DAFB?style=flat-square&logo=react)](https://react.dev/)
+[![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux-blue?style=flat-square)]()
 
-2. To run your application in development mode, use the following command:
 
-   ```
-   wails3 dev
-   ```
+</div>
 
-   This will start your application and enable hot-reloading for both frontend and backend changes.
+---
 
-3. To build your application for production, use:
+## 🌟 Overview
 
-   ```
-   wails3 build
-   ```
+**Ramesh** is a desktop music player combining the performance, native desktop integration, and memory efficiency of **Go (Wails v3)** with a fluid, reactive **React + TypeScript** interface. 
 
-   This will create a production-ready executable in the `build` directory.
+Ramesh provides an immersive glassmorphic aesthetic with dark obsidian tones, vibrant electric violet and cyan accents, and real-time audio visualization.
 
-## Exploring Wails3 Features
+---
 
-Now that you have your project set up, it's time to explore the features that Wails3 offers:
+## ✨ Features
 
-1. **Check out the examples**: The best way to learn is by example. Visit the `examples` directory in the `v3/examples` directory to see various sample applications.
+- **🎧 Audiophile-Grade Playback**: Support for bit-perfect audio formats including FLAC, ALAC, WAV, AAC, MP3, and OGG with high-resolution metadata inspection (sample rates, bit depths, and bitrates).
+- **📚 Library & Album Management**: Instant local directory scanning, tag extraction (ID3v2, Vorbis, MP4), playlist creation, and multi-criteria search.
+- **🌌 Immersive Now Playing & Fullscreen Mode**: Distraction-free playback experience with live audio visualizer waveforms, synchronized lyrics, and dynamic color adaptation.
+- **🖥️ Native Desktop Integration**:
+  - **macOS**: Translucent vibrancy backdrops (`MacBackdropTranslucent`), traffic light inset controls, and native media keys.
+  - **Windows**: Acrylic/Mica support and taskbar media controls.
+  - **Linux**: Wayland and X11 native desktop compliance with lightweight WebKitGTK.
 
-2. **Run an example**: To run any of the examples, navigate to the example's directory and use:
+---
 
-   ```
-   go run .
-   ```
+## 🎨 Design System
 
-   Note: Some examples may be under development during the alpha phase.
+The visual language is defined in the [Obsidian Studio Stitch Project](https://stitch.withgoogle.com/projects/17794349753785080505?pli=1):
 
-3. **Explore the documentation**: Visit the [Wails3 documentation](https://v3.wails.io/) for in-depth guides and API references.
+- **Palette**:
+  - **Base / Surface**: Obsidian (`#0b1326`, `#020617`, `#171f33`)
+  - **Primary Accent**: Electric Violet (`#8b5cf6` / `#d0bcff`) — active playback states, progress tracks, and primary actions
+  - **Secondary Accent**: Cyan (`#06b6d4` / `#4cd7f6`) — visualizer bars, volume indicators, and Hi-Fi badges
+- **Typography**:
+  - **UI**: [Inter](https://fonts.google.com/specimen/Inter) for clean, readable interface copy.
+  - **Technical Metadata**: [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) for track times, bitrates, sample rates, and audio codecs.
+- **Layout Model**: Fixed 260px translucent sidebar + fluid 12-column content grid + 96px docked glass player bar.
 
-4. **Join the community**: Have questions or want to share your progress? Join the [Wails Discord](https://discord.gg/JDdSxwjhGf) or visit the [Wails discussions on GitHub](https://github.com/wailsapp/wails/discussions).
 
-## Project Structure
+---
 
-Take a moment to familiarize yourself with your project structure:
+## 🛠️ Architecture & Tech Stack
 
-- `frontend/`: Contains your frontend code (HTML, CSS, JavaScript/TypeScript)
-- `main.go`: The entry point of your Go backend
-- `app.go`: Define your application structure and methods here
-- `wails.json`: Configuration file for your Wails project
+```
+├── Backend: Go 1.21+ & Wails v3
+│   ├── Native window management & OS system calls
+│   ├── Audio decoding engine & stream buffer management
+│   └── Local SQLite database & file metadata scanner
+└── Frontend: React 18 + TypeScript + Vite
+    ├── Obsidian Studio Design System (CSS Modules / Variables)
+    ├── Real-time canvas visualizers & playback scrubber
+    └── Wails v3 Typed Service Bindings & Event System
+```
 
-## Next Steps
+---
 
-1. Modify the frontend in the `frontend/` directory to create your desired UI.
-2. Add backend functionality in `main.go`.
-3. Use `wails3 dev` to see your changes in real-time.
-4. When ready, build your application with `wails3 build`.
+## 🚀 Getting Started
 
-Happy coding with Wails3! If you encounter any issues or have questions, don't hesitate to consult the documentation or reach out to the Wails community.
+### Prerequisites
+
+- [Go](https://golang.org/dl/) (version 1.21 or later)
+- [Node.js](https://nodejs.org/) (version 18 or later) & npm
+- [Wails v3 CLI](https://v3.wails.io/getting-started/installation/) (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
+- [Task](https://taskfile.dev/#/installation) (recommended task runner)
+
+### Running in Development
+
+To start the application in development mode with hot-reloading for both Go backend code and React frontend:
+
+```bash
+# Using Taskfile (recommended)
+task dev
+
+# Or directly with Wails 3 CLI
+wails3 dev
+```
+
+### Building for Production
+
+Build platform-specific executables in the `bin/` directory:
+
+```bash
+# Build binary for current host OS
+task build
+
+# Package production installer / bundle (.app, .exe, .deb/rpm)
+task package
+```
+
+### Frontend Standalone
+
+To run or build the frontend independently:
+
+```bash
+cd frontend
+npm install
+npm run dev      # Start Vite dev server on http://localhost:9245
+npm run build    # Type-check and compile frontend bundle to frontend/dist
+```
+
+---
+
+## 📁 Project Structure
+
+```
+.
+├── .agent/              # OpenSpec skills and workflows
+├── bin/                 # Compiled binary outputs
+├── build/               # OS-specific packaging configurations (macOS, Windows, Linux)
+├── frontend/            # React + TypeScript Vite frontend
+│   ├── bindings/        # Auto-generated Wails Go bindings
+│   ├── public/          # Static assets (icons, fonts)
+│   ├── src/             # UI components, pages, hooks, styles
+│   └── package.json     # Frontend dependencies & scripts
+├── openspec/            # OpenSpec specifications and tracking
+├── greetservice.go      # Sample backend service
+├── main.go              # Application entry point & Wails window setup
+├── Taskfile.yml         # Cross-platform build & run tasks
+├── AGENTS.md            # AI Agent architecture and design guide
+└── README.md            # Project documentation
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please ensure:
+1. All UI additions strictly adhere to the [Obsidian Studio Design Tokens](file:///Users/arash/Projects/ramesh/AGENTS.md).
+2. Code follows Go and TypeScript standards.
+3. For AI agents and automated tools, consult [AGENTS.md](file:///Users/arash/Projects/ramesh/AGENTS.md) before implementing changes.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.

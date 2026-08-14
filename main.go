@@ -2,9 +2,10 @@ package main
 
 import (
 	"embed"
-
 	"log"
 	"time"
+
+	"changeme/backend/audio"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -18,27 +19,30 @@ import (
 var assets embed.FS
 
 func init() {
-	// Register a custom event whose associated data type is string.
-	// This is not required, but the binding generator will pick up registered events
-	// and provide a strongly typed JS/TS API for them.
+	// Register custom events for strongly typed JS/TS binding generation.
 	application.RegisterEvent[string]("time")
+	application.RegisterEvent[audio.PlaybackTimePayload]("playback:time")
+	application.RegisterEvent[string]("playback:state")
+	application.RegisterEvent[string]("playback:track_end")
 }
 
 // main function serves as the application's entry point. It initializes the application, creates a window,
 // and starts a goroutine that emits a time-based event every second. It subsequently runs the application and
 // logs any error that might occur.
 func main() {
+	audioService := audio.NewAudioService()
 
 	// Create a new Wails application by providing the necessary options.
 	// Variables 'Name' and 'Description' are for application metadata.
 	// 'Assets' configures the asset server with the 'FS' variable pointing to the frontend files.
 	// 'Bind' is a list of Go struct instances. The frontend has access to the methods of these instances.
-	// 'Mac' options tailor the application when running an macOS.
+	// 'Mac' options tailor the application when running on macOS.
 	app := application.New(application.Options{
 		Name:        "ramesh",
 		Description: "A demo of using raw HTML & CSS",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
+			application.NewService(audioService),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -47,6 +51,8 @@ func main() {
 			ApplicationShouldTerminateAfterLastWindowClosed: true,
 		},
 	})
+
+	audioService.SetApp(app)
 
 	// Create a new window with the necessary options.
 	// 'Title' is the title of the window.

@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"changeme/backend/audio"
+	"changeme/backend/library"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -24,6 +25,8 @@ func init() {
 	application.RegisterEvent[audio.PlaybackTimePayload]("playback:time")
 	application.RegisterEvent[string]("playback:state")
 	application.RegisterEvent[string]("playback:track_end")
+	application.RegisterEvent[library.ScanProgressPayload]("library:scan-progress")
+	application.RegisterEvent[library.ScanSummary]("library:scan-complete")
 }
 
 // main function serves as the application's entry point. It initializes the application, creates a window,
@@ -31,6 +34,11 @@ func init() {
 // logs any error that might occur.
 func main() {
 	audioService := audio.NewAudioService()
+	libraryService, err := library.NewLibraryService("", "")
+	if err != nil {
+		log.Fatalf("failed to initialize library service: %v", err)
+	}
+	defer libraryService.Close()
 
 	// Create a new Wails application by providing the necessary options.
 	// Variables 'Name' and 'Description' are for application metadata.
@@ -39,13 +47,15 @@ func main() {
 	// 'Mac' options tailor the application when running on macOS.
 	app := application.New(application.Options{
 		Name:        "ramesh",
-		Description: "A demo of using raw HTML & CSS",
+		Description: "High-fidelity cross-platform desktop music player",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
 			application.NewService(audioService),
+			application.NewService(libraryService),
 		},
 		Assets: application.AssetOptions{
-			Handler: application.AssetFileServerFS(assets),
+			Handler:    application.AssetFileServerFS(assets),
+			Middleware: libraryService.GetArtworkCache().Middleware,
 		},
 		Mac: application.MacOptions{
 			ApplicationShouldTerminateAfterLastWindowClosed: true,
@@ -53,6 +63,7 @@ func main() {
 	})
 
 	audioService.SetApp(app)
+	libraryService.SetApp(app)
 
 	// Create a new window with the necessary options.
 	// 'Title' is the title of the window.
@@ -84,7 +95,7 @@ func main() {
 	}()
 
 	// Run the application. This blocks until the application has been exited.
-	err := app.Run()
+	err = app.Run()
 
 	// If an error occurred while running the application, log it and exit.
 	if err != nil {

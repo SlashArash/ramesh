@@ -5,8 +5,8 @@ import (
 	"log"
 	"time"
 
-	"changeme/backend/audio"
-	"changeme/backend/library"
+	"ramesh/backend/audio"
+	"ramesh/backend/library"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
